@@ -1,0 +1,12 @@
+Apache License, Version 2.0 (Code) and Creative Commons Attribution 4.0 International (Benchmark Data)
+
+Code components (`orpick/`, `scripts/`, `docker/`, `configs/`, `tests/`) are released under the
+Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+Benchmark task manifests, instance inputs (`data/`), and recipe metadata (`assets/`) are released
+under the Creative Commons Attribution 4.0 International (CC BY 4.0) license
+(https://creativecommons.org/licenses/by/4.0/).
+
+Open-source solvers installed in the execution container (SCIP/GCG, HiGHS, CBC, OR-Tools CP-SAT,
+MiniZinc/Chuffed) remain subject to their respective upstream licenses (Apache-2.0, MIT, EPL-2.0,
+LGPL-3.0, MPL-2.0).

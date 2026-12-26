@@ -1,0 +1,416 @@
+{
+  "schema_version": "orpick-instance-v1",
+  "family": "rcpsp",
+  "instance_id": "psplib/j305_1",
+  "data": {
+    "jobs": [
+      {
+        "duration": 0,
+        "resources": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 10,
+        "resources": [
+          5,
+          0,
+          0,
+          8
+        ]
+      },
+      {
+        "duration": 4,
+        "resources": [
+          10,
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "duration": 1,
+        "resources": [
+          5,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "duration": 3,
+        "resources": [
+          0,
+          0,
+          10,
+          5
+        ]
+      },
+      {
+        "duration": 5,
+        "resources": [
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 10,
+        "resources": [
+          0,
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "duration": 1,
+        "resources": [
+          0,
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 4,
+        "resources": [
+          5,
+          0,
+          0,
+          7
+        ]
+      },
+      {
+        "duration": 6,
+        "resources": [
+          1,
+          4,
+          4,
+          8
+        ]
+      },
+      {
+        "duration": 8,
+        "resources": [
+          2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "duration": 7,
+        "resources": [
+          0,
+          10,
+          7,
+          6
+        ]
+      },
+      {
+        "duration": 7,
+        "resources": [
+          10,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "duration": 4,
+        "resources": [
+          0,
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 3,
+        "resources": [
+          9,
+          0,
+          3,
+          10
+        ]
+      },
+      {
+        "duration": 10,
+        "resources": [
+          3,
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 3,
+        "resources": [
+          10,
+          4,
+          3,
+          10
+        ]
+      },
+      {
+        "duration": 4,
+        "resources": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "duration": 3,
+        "resources": [
+          6,
+          6,
+          0,
+          1
+        ]
+      },
+      {
+        "duration": 7,
+        "resources": [
+          0,
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 5,
+        "resources": [
+          0,
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "duration": 1,
+        "resources": [
+          2,
+          8,
+          2,
+          1
+        ]
+      },
+      {
+        "duration": 10,
+        "resources": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "duration": 8,
+        "resources": [
+          1,
+          0,
+          8,
+          2
+        ]
+      },
+      {
+        "duration": 1,
+        "resources": [
+          1,
+          0,
+          0,
+          8
+        ]
+      },
+      {
+        "duration": 6,
+        "resources": [
+          0,
+          3,
+          0,
+          8
+        ]
+      },
+      {
+        "duration": 4,
+        "resources": [
+          0,
+          0,
+          4,
+          0
+        ]
+      },
+      {
+        "duration": 7,
+        "resources": [
+          0,
+          9,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 6,
+        "resources": [
+          0,
+          7,
+          0,
+          0
+        ]
+      },
+      {
+        "duration": 9,
+        "resources": [
+          0,
+          0,
+          4,
+          4
+        ]
+      },
+      {
+        "duration": 4,
+        "resources": [
+          9,
+          0,
+          1,
+          7
+        ]
+      },
+      {
+        "duration": 0,
+        "resources": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "successors": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        11,
+        22
+      ],
+      [
+        4,
+        7,
+        16
+      ],
+      [
+        5,
+        18,
+        23
+      ],
+      [
+        6,
+        9,
+        25
+      ],
+      [
+        15,
+        21,
+        27
+      ],
+      [
+        8
+      ],
+      [
+        10
+      ],
+      [
+        23
+      ],
+      [
+        12,
+        21
+      ],
+      [
+        14,
+        24
+      ],
+      [
+        25
+      ],
+      [
+        13
+      ],
+      [
+        19,
+        27
+      ],
+      [
+        23
+      ],
+      [
+        20
+      ],
+      [
+        17
+      ],
+      [
+        26
+      ],
+      [
+        19,
+        20,
+        29
+      ],
+      [
+        28
+      ],
+      [
+        22
+      ],
+      [
+        24,
+        29
+      ],
+      [
+        26
+      ],
+      [
+        26
+      ],
+      [
+        30
+      ],
+      [
+        28
+      ],
+      [
+        28
+      ],
+      [
+        30
+      ],
+      [
+        31
+      ],
+      [
+        31
+      ],
+      [
+        31
+      ],
+      []
+    ],
+    "capacities": [
+      13,
+      13,
+      12,
+      15
+    ]
+  }
+}

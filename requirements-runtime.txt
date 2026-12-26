@@ -1,0 +1,15 @@
+# Runtime subset of the existing pins. Development tests use requirements.txt.
+numpy==2.0.2
+scipy==1.13.1
+scikit-learn==1.6.1
+pandas==2.3.3
+ortools==9.15.6755
+PySCIPOpt==6.3.0
+highspy==1.15.1
+lifelines==0.30.0
+z3-solver==5.1.0.0
+networkx==3.2.1
+openai==2.48.0
+python-dotenv==1.2.1
+PyYAML==6.0.3
+pydantic==2.14.1

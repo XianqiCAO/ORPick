@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "default": "Q",
+      "enum": [
+        "F",
+        "Q",
+        "C"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "relative_gap": {
+      "default": 0.0001,
+      "exclusiveMaximum": 1,
+      "minimum": 0,
+      "title": "Relative Gap",
+      "type": "number"
+    },
+    "absolute_gap": {
+      "default": 1e-06,
+      "minimum": 0,
+      "title": "Absolute Gap",
+      "type": "number"
+    },
+    "evidence_standard": {
+      "const": "solver_reported",
+      "default": "solver_reported",
+      "title": "Evidence Standard",
+      "type": "string"
+    }
+  },
+  "title": "TaskContract",
+  "type": "object"
+}

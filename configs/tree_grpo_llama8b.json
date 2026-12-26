@@ -1,0 +1,18 @@
+{
+  "sft_merged_base": "runs/sft_llama8b_merged",
+  "init_adapter": null,
+  "dataset_path": "runs/tree_grpo_llama8b_iter01/tree_samples.json",
+  "output_dir": "runs/tree_grpo_llama8b_iter01/adapter",
+  "max_length": 28672,
+  "ppo_epochs": 2,
+  "grad_accum": 8,
+  "lr": 1.5e-5,
+  "kl_beta": 0.06,
+  "eps_low": 0.20,
+  "eps_high": 0.28,
+  "max_kl_stop": 0.30,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+  "seed": 42101
+}

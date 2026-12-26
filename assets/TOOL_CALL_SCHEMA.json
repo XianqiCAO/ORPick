@@ -1,0 +1,5687 @@
+{
+  "call": {
+    "$defs": {
+      "CallBudget": {
+        "additionalProperties": false,
+        "properties": {
+          "time_s": {
+            "default": 60.0,
+            "exclusiveMinimum": 0,
+            "title": "Time S",
+            "type": "number"
+          },
+          "memory_mb": {
+            "default": 4096.0,
+            "minimum": 1,
+            "title": "Memory Mb",
+            "type": "number"
+          }
+        },
+        "title": "CallBudget",
+        "type": "object"
+      },
+      "SharedExecutionClock": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "const": "shared_global_deadline_v1",
+            "default": "shared_global_deadline_v1",
+            "title": "Policy",
+            "type": "string"
+          },
+          "hard_end_monotonic_s": {
+            "exclusiveMinimum": 0,
+            "title": "Hard End Monotonic S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "hard_end_monotonic_s"
+        ],
+        "title": "SharedExecutionClock",
+        "type": "object"
+      },
+      "TaskContract": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "default": "Q",
+            "enum": [
+              "F",
+              "Q",
+              "C"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "relative_gap": {
+            "default": 0.0001,
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "absolute_gap": {
+            "default": 1e-06,
+            "minimum": 0,
+            "title": "Absolute Gap",
+            "type": "number"
+          },
+          "evidence_standard": {
+            "const": "solver_reported",
+            "default": "solver_reported",
+            "title": "Evidence Standard",
+            "type": "string"
+          }
+        },
+        "title": "TaskContract",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "orpick-tool-call-v1",
+        "default": "orpick-tool-call-v1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "tool_id": {
+        "title": "Tool Id",
+        "type": "string"
+      },
+      "pool_id": {
+        "anyOf": [
+          {
+            "const": "orpick-benchmark-v1",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Pool Id"
+      },
+      "instance": {
+        "additionalProperties": true,
+        "title": "Instance",
+        "type": "object"
+      },
+      "parameters": {
+        "additionalProperties": true,
+        "title": "Parameters",
+        "type": "object"
+      },
+      "budget": {
+        "$ref": "#/$defs/CallBudget"
+      },
+      "task": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TaskContract"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "execution": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SharedExecutionClock"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "session": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Session"
+      },
+      "initial_incumbent_ref": {
+        "anyOf": [
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Initial Incumbent Ref"
+      }
+    },
+    "required": [
+      "tool_id",
+      "instance"
+    ],
+    "title": "ToolCall",
+    "type": "object"
+  },
+  "instance_envelope": {
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "orpick-instance-v1",
+        "default": "orpick-instance-v1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "family": {
+        "enum": [
+          "mlclsp",
+          "mwcs",
+          "batch",
+          "qsap",
+          "cut",
+          "clrp",
+          "gub",
+          "hub",
+          "stprbh",
+          "sukp",
+          "control",
+          "linear_model"
+        ],
+        "title": "Family",
+        "type": "string"
+      },
+      "instance_id": {
+        "default": "anonymous",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "data": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+      }
+    },
+    "required": [
+      "family",
+      "data"
+    ],
+    "title": "InstanceInput",
+    "type": "object"
+  },
+  "input_data": {
+    "mlclsp": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "exclusiveMinimum": 0,
+          "title": "Items",
+          "type": "integer"
+        },
+        "periods": {
+          "exclusiveMinimum": 0,
+          "title": "Periods",
+          "type": "integer"
+        },
+        "resources": {
+          "exclusiveMinimum": 0,
+          "title": "Resources",
+          "type": "integer"
+        },
+        "setup_cost": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "gt": 0
+          },
+          "title": "Setup Cost",
+          "type": "array"
+        },
+        "holding_cost": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "gt": 0
+          },
+          "title": "Holding Cost",
+          "type": "array"
+        },
+        "overtime_cost": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "gt": 0
+          },
+          "title": "Overtime Cost",
+          "type": "array"
+        },
+        "lead_time": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "ge": 0
+          },
+          "title": "Lead Time",
+          "type": "array"
+        },
+        "initial_inventory": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "ge": 0
+          },
+          "title": "Initial Inventory",
+          "type": "array"
+        },
+        "bom": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "Bom",
+          "type": "array"
+        },
+        "demand": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "Demand",
+          "type": "array"
+        },
+        "production_capacity": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "Production Capacity",
+          "type": "array"
+        },
+        "setup_capacity": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "Setup Capacity",
+          "type": "array"
+        },
+        "capacity": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "Capacity",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items",
+        "periods",
+        "resources",
+        "setup_cost",
+        "holding_cost",
+        "overtime_cost",
+        "lead_time",
+        "initial_inventory",
+        "bom",
+        "demand",
+        "production_capacity",
+        "setup_capacity",
+        "capacity"
+      ],
+      "title": "LotData",
+      "type": "object"
+    },
+    "mwcs": {
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "exclusiveMinimum": 0,
+          "title": "Nodes",
+          "type": "integer"
+        },
+        "edges": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "weights": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Weights",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges",
+        "weights"
+      ],
+      "title": "GraphData",
+      "type": "object"
+    },
+    "batch": {
+      "$defs": {
+        "BatchJob": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            },
+            "family": {
+              "exclusiveMinimum": 0,
+              "title": "Family",
+              "type": "integer"
+            },
+            "processing": {
+              "exclusiveMinimum": 0,
+              "title": "Processing",
+              "type": "integer"
+            },
+            "release": {
+              "minimum": 0,
+              "title": "Release",
+              "type": "integer"
+            },
+            "due": {
+              "minimum": 0,
+              "title": "Due",
+              "type": "integer"
+            },
+            "weight": {
+              "title": "Weight",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "family",
+            "processing",
+            "release",
+            "due",
+            "weight"
+          ],
+          "title": "BatchJob",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "machines": {
+          "exclusiveMinimum": 0,
+          "title": "Machines",
+          "type": "integer"
+        },
+        "max_batch_size": {
+          "exclusiveMinimum": 0,
+          "title": "Max Batch Size",
+          "type": "integer"
+        },
+        "jobs": {
+          "items": {
+            "$ref": "#/$defs/BatchJob"
+          },
+          "minItems": 1,
+          "title": "Jobs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "machines",
+        "max_batch_size",
+        "jobs"
+      ],
+      "title": "BatchData",
+      "type": "object"
+    },
+    "qsap": {
+      "additionalProperties": false,
+      "properties": {
+        "n_clients": {
+          "exclusiveMinimum": 0,
+          "title": "N Clients",
+          "type": "integer"
+        },
+        "n_servers": {
+          "exclusiveMinimum": 0,
+          "title": "N Servers",
+          "type": "integer"
+        },
+        "linear_costs": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Linear Costs",
+          "type": "array"
+        },
+        "quadratic_costs": {
+          "items": {
+            "maxItems": 5,
+            "minItems": 5,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Quadratic Costs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "n_clients",
+        "n_servers",
+        "linear_costs",
+        "quadratic_costs"
+      ],
+      "title": "AssignmentData",
+      "type": "object"
+    },
+    "cut": {
+      "$defs": {
+        "CutProduct": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "minimum": 0,
+              "title": "Id",
+              "type": "integer"
+            },
+            "length": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "gt": 0,
+              "title": "Length"
+            },
+            "demand": {
+              "exclusiveMinimum": 0,
+              "title": "Demand",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "length",
+            "demand"
+          ],
+          "title": "CutProduct",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "machine_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "title": "Machine Length"
+        },
+        "num_patterns": {
+          "exclusiveMinimum": 0,
+          "title": "Num Patterns",
+          "type": "integer"
+        },
+        "cost_setup_pattern": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "title": "Cost Setup Pattern"
+        },
+        "cost_repetition": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "title": "Cost Repetition"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/$defs/CutProduct"
+          },
+          "minItems": 1,
+          "title": "Products",
+          "type": "array"
+        }
+      },
+      "required": [
+        "machine_length",
+        "num_patterns",
+        "cost_setup_pattern",
+        "cost_repetition",
+        "products"
+      ],
+      "title": "CutData",
+      "type": "object"
+    },
+    "clrp": {
+      "additionalProperties": false,
+      "properties": {
+        "customers": {
+          "exclusiveMinimum": 0,
+          "title": "Customers",
+          "type": "integer"
+        },
+        "depots": {
+          "exclusiveMinimum": 0,
+          "title": "Depots",
+          "type": "integer"
+        },
+        "coordinates": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "vehicle_capacity": {
+          "exclusiveMinimum": 0,
+          "title": "Vehicle Capacity",
+          "type": "integer"
+        },
+        "depot_capacity": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "title": "Depot Capacity",
+          "type": "array"
+        },
+        "demand": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "title": "Demand",
+          "type": "array"
+        },
+        "opening_cost": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Opening Cost",
+          "type": "array"
+        },
+        "route_cost": {
+          "minimum": 0,
+          "title": "Route Cost",
+          "type": "integer"
+        },
+        "distance_flag": {
+          "const": 0,
+          "title": "Distance Flag",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "customers",
+        "depots",
+        "coordinates",
+        "vehicle_capacity",
+        "depot_capacity",
+        "demand",
+        "opening_cost",
+        "route_cost",
+        "distance_flag"
+      ],
+      "title": "LocationData",
+      "type": "object"
+    },
+    "gub": {
+      "additionalProperties": false,
+      "properties": {
+        "costs": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Costs",
+          "type": "array"
+        },
+        "demand": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Demand",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "limits": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Limits",
+          "type": "array"
+        }
+      },
+      "required": [
+        "costs",
+        "demand",
+        "rows",
+        "groups",
+        "limits"
+      ],
+      "title": "CoverData",
+      "type": "object"
+    },
+    "hub": {
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "exclusiveMinimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "c": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "C",
+          "type": "array"
+        },
+        "w": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0
+            },
+            "type": "array"
+          },
+          "title": "W",
+          "type": "array"
+        },
+        "p": {
+          "exclusiveMinimum": 0,
+          "title": "P",
+          "type": "integer"
+        },
+        "q": {
+          "minimum": 0,
+          "title": "Q",
+          "type": "integer"
+        },
+        "coef": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "ge": 0
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Coef",
+          "type": "array"
+        },
+        "variant": {
+          "const": "incomplete",
+          "title": "Variant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "n",
+        "c",
+        "w",
+        "p",
+        "q",
+        "coef",
+        "variant"
+      ],
+      "title": "HubData",
+      "type": "object"
+    },
+    "stprbh": {
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "exclusiveMinimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "root": {
+          "minimum": 0,
+          "title": "Root",
+          "type": "integer"
+        },
+        "hops": {
+          "minimum": 0,
+          "title": "Hops",
+          "type": "integer"
+        },
+        "revenues": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Revenues",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "gt": 0
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "title": "Budget"
+        }
+      },
+      "required": [
+        "n",
+        "root",
+        "hops",
+        "revenues",
+        "edges",
+        "budget"
+      ],
+      "title": "TreeData",
+      "type": "object"
+    },
+    "sukp": {
+      "additionalProperties": false,
+      "properties": {
+        "profits": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Profits",
+          "type": "array"
+        },
+        "weights": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Weights",
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Sets",
+          "type": "array"
+        },
+        "capacity": {
+          "minimum": 0,
+          "title": "Capacity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "profits",
+        "weights",
+        "sets",
+        "capacity"
+      ],
+      "title": "UnionData",
+      "type": "object"
+    },
+    "control": {
+      "$defs": {
+        "ControlScene": {
+          "additionalProperties": false,
+          "properties": {
+            "initial": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              "minItems": 1,
+              "title": "Initial",
+              "type": "array"
+            },
+            "reward": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0,
+                "le": 1
+              },
+              "title": "Reward",
+              "type": "array"
+            },
+            "matrices": {
+              "items": {
+                "items": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "ge": 0
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "minItems": 1,
+              "title": "Matrices",
+              "type": "array"
+            },
+            "horizon": {
+              "exclusiveMinimum": 0,
+              "title": "Horizon",
+              "type": "integer"
+            },
+            "minimum_dwell": {
+              "exclusiveMinimum": 0,
+              "title": "Minimum Dwell",
+              "type": "integer"
+            },
+            "max_switches": {
+              "minimum": 0,
+              "title": "Max Switches",
+              "type": "integer"
+            },
+            "mode_time_caps": {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "title": "Mode Time Caps",
+              "type": "array"
+            },
+            "state_bounds": {
+              "anyOf": [
+                {
+                  "items": {
+                    "items": {
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "prefixItems": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ],
+                          "ge": 0
+                        },
+                        {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ],
+                          "ge": 0
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "State Bounds"
+            }
+          },
+          "required": [
+            "initial",
+            "reward",
+            "matrices",
+            "horizon",
+            "minimum_dwell",
+            "max_switches",
+            "mode_time_caps"
+          ],
+          "title": "ControlScene",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/ControlScene"
+          },
+          "minItems": 1,
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "objective": {
+          "enum": [
+            "worst",
+            "expected"
+          ],
+          "title": "Objective",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenarios",
+        "objective"
+      ],
+      "title": "ControlData",
+      "type": "object"
+    },
+    "linear_model": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "additionalProperties": true,
+          "title": "Model",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "LinearData",
+      "type": "object"
+    }
+  },
+  "tools": [
+    {
+      "id": "U01",
+      "name": "完整混合整数线性模型＋SCIP默认搜索",
+      "priority": "P0",
+      "layer": "general",
+      "families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G02": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G03": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G04": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G05": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G06": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G07": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G08": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G09": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G10": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G11": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G12": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G13": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G14": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G15": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G16": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G17": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G18": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G19": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": null,
+      "source_ids": [
+        "S01"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "direct_search",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将题目数学前端生成的完整混合整数线性模型交给SCIP，使用注册默认搜索配置。模型包含原问题的全部约束，以及表达原问题所需的二元、整数和连续变量。\n整数决策与连续决策在完整模型中一起求解，不额外构造局部邻域或整数主问题／连续子问题分解。适用于希望直接在现有完整线性表示上搜索的情况。\nF按首解机制停止；Q改善原目标；C使用完整原问题的合格全局界核验。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "MILP_SCIP",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_solution_limit_then_original_verification",
+        "C_bound_mechanism": "original_full_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U01",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U02",
+      "name": "完整混合整数线性模型＋HiGHS搜索",
+      "priority": "P0",
+      "layer": "general",
+      "families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G02": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G03": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G04": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G05": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G06": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G07": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G08": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G09": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G10": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G11": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G12": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G13": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G14": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G15": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G16": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G17": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G18": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G19": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": null,
+      "source_ids": [
+        "S26"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "direct_search",
+        "solver": "HiGHS",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将完整混合整数线性模型交给HiGHS求解，保留原约束、目标方向和原目标单位。返回的变量值恢复到原问题后，统一验解。\n这条配方提供完整线性模型上的HiGHS搜索路径，不改变问题表示，也不自动拆分业务子问题。选择时应结合实例结构判断，不能仅凭模型规模或引擎名称推断优胜。\n该路径须通过数值范围和运行检查。F使用当前原生首个改善解的停止机制；Q按原目标质量评价；C检查可映射到原单位的合格全局界。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "MILP_HIGHS",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "first_improving_native_solution",
+        "C_bound_mechanism": "original_full_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U02",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U03",
+      "name": "完整混合整数线性模型＋CBC搜索",
+      "priority": "P0",
+      "layer": "general",
+      "families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G02": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G03": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G04": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G05": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G06": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G07": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G08": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G09": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G10": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G11": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G12": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G13": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G14": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G15": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G16": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G17": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G18": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        },
+        "G19": {
+          "level": "E",
+          "reason": "当前19组均已有完整MILP表示；适用不等于每次返回有效方案"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": "existing cpu8-native-budget-v5 CBC binding",
+      "source_ids": [
+        "S27"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "direct_search",
+        "solver": "CBC",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "通过CBC求解完整混合整数线性模型。当前桥接仅接受seed=0作为兼容占位，不表示CBC原生随机种子已受控。\nF模式保留原可行域，将原生搜索目标置零，以获得可行方案；随后重新计算原目标，仅作为描述信息保留，不用于F排名。此时原目标不直接引导搜索，“零目标已最优”也不能证明原目标最优。\nQ和C使用原目标搜索。交付方案须通过原题验解，C还须满足原问题全局界和gap要求。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "MILP_CBC",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "feasibility_objective",
+        "C_bound_mechanism": "original_full_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Compatibility sentinel only: this CBC v5 bridge cannot set the native seed; 0 retains the unknown native default, nonzero is rejected",
+            "maximum": 0,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U03",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U05",
+      "name": "精确整数约束模型＋CP-SAT搜索",
+      "priority": "P0",
+      "layer": "general",
+      "families": [
+        "mwcs",
+        "batch",
+        "clrp",
+        "gub",
+        "stprbh",
+        "sukp"
+      ],
+      "groups": {
+        "G01": {
+          "level": "X",
+          "reason": "当前给定模型含连续变量，现有精确CP桥不适用；不得直接取整。QSAP可另做等价离散表示，但不计入当前U05覆盖"
+        },
+        "G02": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G03": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G04": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G05": {
+          "level": "X",
+          "reason": "当前给定模型含连续变量，现有精确CP桥不适用；不得直接取整。QSAP可另做等价离散表示，但不计入当前U05覆盖"
+        },
+        "G06": {
+          "level": "X",
+          "reason": "当前给定模型含连续变量，现有精确CP桥不适用；不得直接取整。QSAP可另做等价离散表示，但不计入当前U05覆盖"
+        },
+        "G07": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G08": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G09": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G10": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G11": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G12": {
+          "level": "X",
+          "reason": "当前给定模型含连续变量，现有精确CP桥不适用；不得直接取整。QSAP可另做等价离散表示，但不计入当前U05覆盖"
+        },
+        "G13": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G14": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G15": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G16": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G17": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G18": {
+          "level": "E",
+          "reason": "仅使用事前通过结构检查的有限整数模型；覆盖225题不表示其全部成功"
+        },
+        "G19": {
+          "level": "X",
+          "reason": "当前给定模型含连续变量，现有精确CP桥不适用；不得直接取整。QSAP可另做等价离散表示，但不计入当前U05覆盖"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": null,
+      "source_ids": [
+        "S28"
+      ],
+      "identity": {
+        "formulation": "lossless_integer_representation",
+        "procedure": "direct_search",
+        "solver": "CP-SAT",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将能够无损转换的模型表示为有限整数域变量、整数系数线性约束和目标函数，再交给CP-SAT求解。转换须通过精确性、变量域、系数及约束活动范围检查。\n适用条件是原问题能够被该整数表示准确表达。不能通过任意舍入或离散化真实连续决策来满足工具条件；二元变量较多本身也不构成性能优势保证。\n求解结果须恢复为原问题方案并验解。F采用首解停止；Q按原目标评价；C使用符合原问题要求的数值证据核验。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "CP_SAT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "stop_after_first_solution",
+        "C_bound_mechanism": "original_full_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U05",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U08",
+      "name": "内部首解初始化＋二元Hamming邻域搜索",
+      "priority": "P1",
+      "layer": "general",
+      "families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G02": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G03": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G04": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G05": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G06": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G07": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G08": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G09": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G10": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G11": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G12": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G13": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G14": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G15": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G16": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G17": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G18": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        },
+        "G19": {
+          "level": "C",
+          "reason": "19组均有自然二元决策；仅在内部获得完整可行初解后进入邻域；没有初解则明确返回终态"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": null,
+      "source_ids": [
+        "S01",
+        "S24"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "local_branching",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "先在完整原模型上使用SCIP的FEASIBILITY配置生成可行种子，再添加Hamming距离约束，限制至多一定数量的二元决策与当前解不同，并在这个邻域内继续求解。\n所有原约束仍然保留。该机制适用于存在二元决策、且局部改变这些选择可能改善目标的情况；如果获得首个可行种子本身就很困难，邻域阶段可能尚未开始。\n种子必须在同一预算内生成，不提供外部参考方案。F可能在初始化首解处结束；Q可继续邻域改进。邻域约束缩小了搜索范围，因此邻域界不能用来证明原问题全局最优；C只能使用符合要求的初始全模型证据。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "LB_SCIP",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_solution_limit_then_original_verification",
+        "C_bound_mechanism": "initial_full_model_bound_only; restricted bounds excluded",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "initial_fraction": {
+            "default": 0.3,
+            "description": "Fraction of total budget for internal feasible initialization",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Fraction",
+            "type": "number"
+          },
+          "initial_time_cap_s": {
+            "default": 30.0,
+            "description": "Maximum seconds for initialization, within the total budget",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Initial Time Cap S",
+            "type": "number"
+          },
+          "subproblem_time_s": {
+            "default": 10.0,
+            "description": "Maximum seconds per neighborhood",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum neighborhood subsolves",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "stall_cycles": {
+            "default": 2,
+            "description": "Stop after this many cycles without improvement",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Stall Cycles",
+            "type": "integer"
+          },
+          "initial_radius": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Initial Hamming radius; null=max(1,min(20,binary_count//10))",
+            "title": "Initial Radius"
+          }
+        },
+        "title": "Parameters_U08",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U10",
+      "name": "原生二次／双线性模型＋SCIP搜索",
+      "priority": "P2",
+      "layer": "general",
+      "families": [
+        "qsap",
+        "cut",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G02": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G03": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G04": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G05": {
+          "level": "C",
+          "reason": "优先3组56题；须保留变量域、全部约束及原决策恢复，不离散化连续状态"
+        },
+        "G06": {
+          "level": "C",
+          "reason": "优先3组56题；须保留变量域、全部约束及原决策恢复，不离散化连续状态"
+        },
+        "G07": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G08": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G09": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G10": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G11": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G12": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G13": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G14": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G15": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G16": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G17": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G18": {
+          "level": "X",
+          "reason": "该组现为线性表示，无已识别必须恢复的乘积前端；SCIP可接受其线性模型但等同U01，本轮不重复计作新增表示覆盖"
+        },
+        "G19": {
+          "level": "C",
+          "reason": "优先3组56题；须保留变量域、全部约束及原决策恢复，不离散化连续状态"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": null,
+      "source_ids": [
+        "S09",
+        "S10",
+        "S20",
+        "S24"
+      ],
+      "identity": {
+        "formulation": "native_quadratic_or_bilinear",
+        "procedure": "direct_search_and_original_recovery",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "针对以下三类已注册输入，直接构造具体的二次或双线性表示，再交给SCIP求解：\n二次半指派问题：保留二元指派变量，在目标函数中直接表达两个指派变量的乘积成本，并保留每个对象只能选择一个服务位置等原约束。\n开放切割问题：用二进制位表示每个模式中的产品件数，在需求约束中直接表达“件数编码变量×模式重复次数”的双线性乘积，保留机器长度、模式启用及其他原约束。\n多场景控制问题：消去显式表示“模式选择×状态”的辅助变量及对应乘积包络约束，在相关方程中直接写入模式变量与状态变量的双线性乘积，保留全部场景和原问题语义。\n这条配方不对任意模型自动生成新表示。选择时可考察直接表达乘积是否能减少辅助变量和线性化约束，同时考虑非线性搜索及原变量恢复的代价；模型更小不自动意味着更容易求解。\n返回结果须恢复为完整原问题方案并验解。C还须核验该等价表示产生的界是否能正确映射到原目标单位。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "QB_SCIP",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_solution_limit_then_original_verification",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "qsap",
+        "cut",
+        "control"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "solve_fraction": {
+            "default": 0.85,
+            "description": "Budget fraction reserved for the native alternative solve; remainder recovers the original witness",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Solve Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U10",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U11",
+      "name": "整数主问题＋完整连续补救LP的Benders分解",
+      "priority": "P3",
+      "layer": "general",
+      "families": [
+        "mlclsp",
+        "hub",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "C",
+          "reason": "首轮结构候选3组60题；须在完整线性化模型上验证连续子问题和有效割。不得对未线性化的主变量相关系数直接套对偶割"
+        },
+        "G02": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G03": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G04": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G05": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G06": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G07": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G08": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G09": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G10": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G11": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G12": {
+          "level": "C",
+          "reason": "首轮结构候选3组60题；须在完整线性化模型上验证连续子问题和有效割。不得对未线性化的主变量相关系数直接套对偶割"
+        },
+        "G13": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G14": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G15": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G16": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G17": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G18": {
+          "level": "X",
+          "reason": "当前未指定有意义的纯连续二阶段划分；整数子问题需额外分解机制，不自动计入这条经典Benders链"
+        },
+        "G19": {
+          "level": "C",
+          "reason": "首轮结构候选3组60题；须在完整线性化模型上验证连续子问题和有效割。不得对未线性化的主变量相关系数直接套对偶割"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": null,
+      "source_ids": [
+        "S05"
+      ],
+      "identity": {
+        "formulation": "integer_master_and_continuous_LP_recourse",
+        "procedure": "benders_decomposition",
+        "solver": "SCIP/HiGHS",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "对完整线性模型按变量类型划分：整数变量进入SCIP主问题；固定整数决策后，全部连续变量及相关约束组成一个完整线性规划，由HiGHS求解，再据此生成可行性割或最优性割，更新主问题。\n适用于可以将离散决策与线性连续补救明确分离的模型。选择时应考察整数主问题的规模和强度、连续LP的规模，以及生成有效割的条件。\n当前实现将连续部分作为一个完整LP处理，不自动按场景拆成多个独立LP，也不提供场景并行。主从模型准备及所有迭代共享预算。\n原问题可行方案与C证据分别核验。一次主问题的停止gap不是最终原问题gap；C的全局界须满足有效主松弛与必要的LP对偶核验条件。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "BD_SCIP_HIGHS",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_solution_limit_then_original_verification",
+        "C_bound_mechanism": "validated_LP_duals_and_relaxed_master_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "master_time_s": {
+            "default": 15.0,
+            "description": "Maximum seconds per master solve",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Master Time S",
+            "type": "number"
+          },
+          "master_fraction": {
+            "default": 0.4,
+            "description": "Maximum fraction of remaining budget per master solve",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Master Fraction",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum Benders master/recourse iterations",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "optimality_tolerance": {
+            "default": 1e-06,
+            "description": "Absolute bound convergence tolerance",
+            "maximum": 0.0001,
+            "minimum": 1e-09,
+            "title": "Optimality Tolerance",
+            "type": "number"
+          },
+          "phase_one_tolerance": {
+            "default": 1e-07,
+            "description": "Minimum phase-I violation for a feasibility cut",
+            "maximum": 0.0001,
+            "minimum": 1e-09,
+            "title": "Phase One Tolerance",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U11",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U12",
+      "name": "MiniZinc整数约束模型＋Chuffed搜索",
+      "priority": "P1",
+      "layer": "general",
+      "families": [
+        "mwcs",
+        "batch",
+        "clrp",
+        "gub",
+        "stprbh",
+        "sukp",
+        "qsap"
+      ],
+      "groups": {
+        "G01": {
+          "level": "X",
+          "reason": "原完整模型含真正连续生产、流、状态或开放式extra变量；本轮不宣称整数CP后端可无损直接覆盖"
+        },
+        "G02": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G03": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G04": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G05": {
+          "level": "C",
+          "reason": "QSAP原始决策有限离散，但当前模型有连续辅助变量；必须先给出等价原生代价表示并通过精确系数及数值范围检查，额外16题不计主覆盖"
+        },
+        "G06": {
+          "level": "X",
+          "reason": "原完整模型含真正连续生产、流、状态或开放式extra变量；本轮不宣称整数CP后端可无损直接覆盖"
+        },
+        "G07": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G08": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G09": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G10": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G11": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G12": {
+          "level": "X",
+          "reason": "原完整模型含真正连续生产、流、状态或开放式extra变量；本轮不宣称整数CP后端可无损直接覆盖"
+        },
+        "G13": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G14": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G15": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G16": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G17": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G18": {
+          "level": "A",
+          "reason": "主覆盖14组225题仅为结构候选；新后端整数域/溢出限制须逐题审核。原生global约束模型属于领域链的另外一种表示"
+        },
+        "G19": {
+          "level": "X",
+          "reason": "原完整模型含真正连续生产、流、状态或开放式extra变量；本轮不宣称整数CP后端可无损直接覆盖"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": "MiniZinc+Chuffed",
+      "source_ids": [
+        "S04"
+      ],
+      "conditional_frontend": "exact QSAP binary pair-cost frontend; independently checked CP integer range",
+      "identity": {
+        "formulation": "lossless_integer_representation",
+        "procedure": "compile_solve_and_recover",
+        "solver": "MiniZinc/Chuffed",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将通过无损整数转换的线性约束模型写成MiniZinc模型，由Chuffed求解，再恢复原问题变量。变量域、系数和约束活动范围须通过当前后端的整数范围检查。\n对二次半指派输入，先用二元乘积辅助变量及精确逻辑约束表达二次成本，再进入整数约束前端；不直接将未转换的二次目标交给该接口。\n选择时应考察整数域和约束表达是否适合此编译与搜索路径。F使用满足性求解，随后重新计算原目标，因此原目标不直接引导此时的搜索；Q按交付原目标评价。\nC当前依赖完整精确转换、正常返回的合格最优终态及原题验证。中间可行解本身不构成完整最优性证据。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "CP_CHUFFED",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "satisfaction_model",
+        "C_bound_mechanism": "exact_conversion_terminal_optimality_only",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "solve_fraction": {
+            "default": 0.8,
+            "description": "QSAP alternative frontend solve share; other families use the full remaining budget",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Solve Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U12",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "U14",
+      "name": "完整MILP自动结构检测＋GCG分解求解",
+      "priority": "P3",
+      "layer": "general",
+      "families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control"
+      ],
+      "groups": {
+        "G01": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G02": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G03": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G04": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G05": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G06": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G07": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G08": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G09": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G10": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G11": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G12": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G13": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G14": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G15": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G16": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G17": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G18": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        },
+        "G19": {
+          "level": "C",
+          "reason": "输入范围可覆盖19组311题；能否识别有意义的Dantzig Wolfe或Benders分解未确认，检测失败或回退必须显式记录"
+        }
+      },
+      "independent_method": true,
+      "runtime_condition": "GCG",
+      "source_ids": [
+        "S25",
+        "S05"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "automatic_structure_detection_and_decomposition",
+        "solver": "GCG",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将完整混合整数线性模型导出后，调用GCG检测约束矩阵中的分块与耦合结构，并执行其实际采用的重构和求解过程，随后恢复原问题方案。\n这条配方让引擎在运行时寻找可利用的分解结构，不预先指定业务分块，也不保证检测到可用结构或实际应用分解。选择时应考察矩阵中是否存在值得交给自动检测处理的结构。\n检测到候选结构与实际采用分解重构必须分开记录。导出、检测、搜索和恢复共享预算，不能将检测与搜索上限相加作为额外时间。\n返回方案按原题验解；C仍须取得合格的原问题全局界并通过共同gap检查，结构检测成功本身不构成最优性证据。",
+      "limitations": [
+        "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+      ],
+      "method_id": "SD_GCG",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_solution_limit_then_original_verification",
+        "C_bound_mechanism": "original_full_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp",
+        "mwcs",
+        "batch",
+        "qsap",
+        "cut",
+        "clrp",
+        "gub",
+        "hub",
+        "stprbh",
+        "sukp",
+        "control",
+        "linear_model"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_U14",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "LOT_EXT",
+      "name": "生产到消耗流扩展模型＋SCIP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "mlclsp"
+      ],
+      "groups": [
+        "G01"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S22"
+      ],
+      "identity": {
+        "formulation": "production_consumption_flow_extension",
+        "procedure": "direct_search",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "在完整多层批量计划模型上增加生产到消耗的流变量及联动约束，保留BOM、资源、准备和加班约束，再求解扩展模型。更大的表示可能改善松弛，也增加构模与搜索成本；按原变量恢复并验解。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "LOT_EXT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "exact_extended_model_first_solution_then_original_projection",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_LOT_EXT",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "LOT_FO",
+      "name": "产品／时间窗分块固定—优化",
+      "priority": "P1",
+      "layer": "domain",
+      "families": [
+        "mlclsp"
+      ],
+      "groups": [
+        "G01"
+      ],
+      "independent_method": false,
+      "parent": "U09",
+      "source_ids": [
+        "S06"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "product_and_time_window_fix_and_optimize",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "先在同一预算内生成完整可行种子，再按单产品全时域或跨产品滑动时间窗释放准备变量，固定其余整数决策并优化全部连续决策。所有原约束保留；受限邻域的界不能作为原问题全局界。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "LOT_FO",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "initial_full_model_first_verified_solution",
+        "C_bound_mechanism": "initial_full_model_bound_only; restricted bounds excluded",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mlclsp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "initial_fraction": {
+            "default": 0.3,
+            "description": "Fraction of total budget for internal feasible initialization",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Fraction",
+            "type": "number"
+          },
+          "initial_time_cap_s": {
+            "default": 30.0,
+            "description": "Maximum seconds for initialization, within the total budget",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Initial Time Cap S",
+            "type": "number"
+          },
+          "subproblem_time_s": {
+            "default": 10.0,
+            "description": "Maximum seconds per neighborhood",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum neighborhood subsolves",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "stall_cycles": {
+            "default": 2,
+            "description": "Stop after this many cycles without improvement",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Stall Cycles",
+            "type": "integer"
+          },
+          "window_periods": {
+            "default": 3,
+            "description": "Length of the overlapping setup-variable time window",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Window Periods",
+            "type": "integer"
+          }
+        },
+        "title": "Parameters_LOT_FO",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "MWCS_CUT",
+      "name": "整数解连通割迭代＋SCIP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "mwcs"
+      ],
+      "groups": [
+        "G02",
+        "G03"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S07"
+      ],
+      "identity": {
+        "formulation": "connectivity_cut_MILP",
+        "procedure": "integer_connectivity_separation",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "对自由根、非空的节点加权连通子图进行整数解连通分离，逐轮加入连通割后重求模型。保留正负权重及原问题连通要求；这是当前整数解割循环，未接入SCIPJack或其分数解分离实现。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "MWCS_CUT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "first_connected_cut_candidate_then_original_recovery",
+        "C_bound_mechanism": "valid_connectivity_cut_master_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mwcs"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum integer connectivity-separation rounds",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "subproblem_time_s": {
+            "default": 10.0,
+            "description": "Maximum seconds per cut-model solve",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "search_fraction": {
+            "default": 0.85,
+            "description": "Cut-loop share before original flow-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_MWCS_CUT",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "MWCS_LNS",
+      "name": "连通增长、路径连接与剪枝搜索",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "mwcs"
+      ],
+      "groups": [
+        "G02",
+        "G03"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S03",
+        "S07"
+      ],
+      "identity": {
+        "formulation": "connected_subgraph",
+        "procedure": "multistart_connected_growth_and_pruning",
+        "solver": "Python/SCIP-recovery",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "从不同起点构造连通子图，通过考虑负权代价的路径连接节点，再移除不破坏连通性的负收益节点。当前实现为多起点增长与剪枝，未实现完整的大邻域破坏重连；完整原方案恢复与验解计入同一预算。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "MWCS_MGP",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "initial_connected_singleton_then_original_recovery",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "mwcs"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "max_restarts": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Growth start nodes; null=all nodes",
+            "title": "Max Restarts"
+          },
+          "search_fraction": {
+            "default": 0.8,
+            "description": "Connected-growth search share before original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_MWCS_LNS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "BATCH_CP",
+      "name": "可选区间与NoOverlap原生批处理CP",
+      "priority": "P1",
+      "layer": "domain",
+      "families": [
+        "batch"
+      ],
+      "groups": [
+        "G04",
+        "G09",
+        "G10"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S08"
+      ],
+      "identity": {
+        "formulation": "optional_interval_batch_model",
+        "procedure": "direct_search",
+        "solver": "CP-SAT",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "按作业族、批容量和机器构造批分配及可选区间，用NoOverlap表达机器不重叠，保留释放时间及加权拖期目标。搜索完成后恢复原始排程和目标辅助量，再通过原题验解；区别于线性IR的通用整数转换。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "BATCH_CP_SAT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_CP_first_solution_then_original_schedule_encoding",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "batch"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_BATCH_CP",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "BATCH_SLOT",
+      "name": "批次槽位MILP＋SCIP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "batch"
+      ],
+      "groups": [
+        "G04",
+        "G09",
+        "G10"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S08"
+      ],
+      "identity": {
+        "formulation": "batch_slot_MILP",
+        "procedure": "direct_search",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "采用显式批次槽、作业批分配和机器顺序变量表达原批处理问题，保留不兼容族、容量、释放时间和加权拖期目标。它提供与默认MILP及原生区间CP不同的表示，构模和恢复均计入预算。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "BATCH_SLOT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "slot_model_first_solution_then_original_schedule_encoding",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "batch"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_BATCH_SLOT",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "BATCH_ILS",
+      "name": "规则排程构造与作业顺序扰动",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "batch"
+      ],
+      "groups": [
+        "G04",
+        "G09",
+        "G10"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S03",
+        "S08"
+      ],
+      "identity": {
+        "formulation": "job_order_and_batch_dispatch",
+        "procedure": "randomized_order_perturbation",
+        "solver": "Python/SCIP-recovery",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "按交期、释放时间和权重构造作业顺序，同族合批并派往最早可用机器，再通过交换或打乱作业顺序重复构造。当前实现不包含完整作者PILS的批移动邻域；仅交付通过原题约束与加权拖期重算的完整排程。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "BATCH_ROP",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "initial_complete_dispatch_before_order_search",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "batch"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dispatch perturbations; null=max(50,10*jobs)",
+            "title": "Max Iterations"
+          },
+          "perturb_every": {
+            "default": 20,
+            "description": "Shuffle the incumbent ordering after this many unsuccessful steps",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Perturb Every",
+            "type": "integer"
+          }
+        },
+        "title": "Parameters_BATCH_ILS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "QSAP_CP",
+      "name": "客户多值变量与成对代价原生CP",
+      "priority": "P3",
+      "layer": "domain",
+      "families": [
+        "qsap"
+      ],
+      "groups": [
+        "G05"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S04",
+        "S09"
+      ],
+      "identity": {
+        "formulation": "finite_domain_assignment_and_pair_costs",
+        "procedure": "direct_search",
+        "solver": "CP-SAT",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "以客户的有限服务器选择变量及布尔关联表达唯一指派和成对成本，精确缩放成本后交给CP-SAT。保留同服务器及跨服务器二次成本；不同于通用线性化IR转换和SCIP原生二次表示。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "QSAP_CP_SAT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_CP_first_solution_then_original_recovery",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "qsap"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "solve_fraction": {
+            "default": 0.8,
+            "description": "Native CP solve share before full original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Solve Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_QSAP_CP",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "QSAP_TS",
+      "name": "单客户／成对重指派Tabu搜索",
+      "priority": "P1",
+      "layer": "domain",
+      "families": [
+        "qsap"
+      ],
+      "groups": [
+        "G05"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S03",
+        "S09"
+      ],
+      "identity": {
+        "formulation": "assignment_with_pair_costs",
+        "procedure": "tabu_reassignment",
+        "solver": "Python/SCIP-recovery",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "从贪心指派出发，用禁忌表控制单客户重指派，并周期性检查采样的成对移动。每次按完整成对成本评价，不删除跨服务器作用；原变量恢复与验解占用同一预算，当前成本评估开销随规模增加。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "QSAP_TS",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "initial_greedy_assignment_before_tabu_search",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "qsap"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Tabu steps; null=max(40,5*clients)",
+            "title": "Max Iterations"
+          },
+          "tabu_tenure": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Tabu tenure; null=max(3,floor(sqrt(clients)))",
+            "title": "Tabu Tenure"
+          },
+          "pair_move_interval": {
+            "default": 3,
+            "description": "Include paired reassignment every k iterations",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Pair Move Interval",
+            "type": "integer"
+          },
+          "pair_samples": {
+            "default": 100,
+            "description": "Maximum sampled paired reassignment moves per paired step",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Pair Samples",
+            "type": "integer"
+          },
+          "search_fraction": {
+            "default": 0.8,
+            "description": "Search share before full original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_QSAP_TS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "CUT_LBBD",
+      "name": "有限整数主问题与逻辑no-good割分解",
+      "priority": "P3",
+      "layer": "domain",
+      "families": [
+        "cut"
+      ],
+      "groups": [
+        "G06"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "identity": {
+        "formulation": "finite_integer_master_and_continuous_feasibility_LP",
+        "procedure": "logic_based_feasibility_decomposition",
+        "solver": "SCIP/HiGHS",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将有限整数图样配置放入主问题，连续追索检查完整生产可行性；遇到不可行整数配置时加入精确no-good割。当前没有复现领域论文的专用强逻辑割；各轮主从求解、完整方案恢复与验解共享预算。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "CUT_LBBD",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "first_integer_master_with_original_feasible_recourse",
+        "C_bound_mechanism": "finite_logic_master_bound_with_valid_original_recourse",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "cut"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "master_time_s": {
+            "default": 15.0,
+            "description": "Maximum seconds per master solve",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Master Time S",
+            "type": "number"
+          },
+          "master_fraction": {
+            "default": 0.4,
+            "description": "Maximum fraction of remaining budget per master solve",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Master Fraction",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum Benders master/recourse iterations",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "optimality_tolerance": {
+            "default": 1e-06,
+            "description": "Absolute bound convergence tolerance",
+            "maximum": 0.0001,
+            "minimum": 1e-09,
+            "title": "Optimality Tolerance",
+            "type": "number"
+          },
+          "phase_one_tolerance": {
+            "default": 1e-07,
+            "description": "Minimum phase-I violation for a feasibility cut",
+            "maximum": 0.0001,
+            "minimum": 1e-09,
+            "title": "Phase One Tolerance",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_CUT_LBBD",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "CUT_PATTERN_LNS",
+      "name": "图样槽分块固定—优化",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "cut"
+      ],
+      "groups": [
+        "G06"
+      ],
+      "independent_method": false,
+      "parent": "U09",
+      "source_ids": [
+        "S10",
+        "S03"
+      ],
+      "identity": {
+        "formulation": "complete_original_MILP",
+        "procedure": "pattern_slot_fix_and_optimize",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "在完整可行种子上逐次释放一个或相邻图样槽的启用、重复次数及件数编码变量，固定其他整数决策，保留开放端连续余量和全部原约束。受限子问题最优及其界不代表原问题全局最优。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "CUT_FO",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "initial_full_model_first_verified_solution",
+        "C_bound_mechanism": "initial_full_model_bound_only; restricted bounds excluded",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "cut"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "initial_fraction": {
+            "default": 0.3,
+            "description": "Fraction of total budget for internal feasible initialization",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Fraction",
+            "type": "number"
+          },
+          "initial_time_cap_s": {
+            "default": 30.0,
+            "description": "Maximum seconds for initialization, within the total budget",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Initial Time Cap S",
+            "type": "number"
+          },
+          "subproblem_time_s": {
+            "default": 10.0,
+            "description": "Maximum seconds per neighborhood",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum neighborhood subsolves",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "stall_cycles": {
+            "default": 2,
+            "description": "Stop after this many cycles without improvement",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Stall Cycles",
+            "type": "integer"
+          }
+        },
+        "title": "Parameters_CUT_PATTERN_LNS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "CLRP_TWOLEVEL",
+      "name": "选址分配MIP＋最近邻与2-opt路线构造",
+      "priority": "P1",
+      "layer": "domain",
+      "families": [
+        "clrp"
+      ],
+      "groups": [
+        "G07",
+        "G08"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S12",
+        "S14"
+      ],
+      "identity": {
+        "formulation": "depot_assignment_and_capacitated_routes",
+        "procedure": "two_level_construction",
+        "solver": "SCIP/Python",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "先用完整仓库容量约束的选址分配MIP确定外层决策，再按最近邻构造同仓往返的容量可行路线并执行2-opt。保留原距离矩阵、开仓费用和每路线固定费用；当前没有接入成熟CVRP作者组件。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "CLRP_TWOLEVEL",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "first_complete_capacity_routes_before_2opt",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "clrp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "outer_fraction": {
+            "default": 0.25,
+            "description": "Budget fraction for depot/assignment initialization",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Outer Fraction",
+            "type": "number"
+          },
+          "outer_time_cap_s": {
+            "default": 20.0,
+            "description": "Maximum seconds for the outer assignment solve",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Outer Time Cap S",
+            "type": "number"
+          },
+          "two_opt": {
+            "default": true,
+            "description": "Apply same-depot route 2-opt after construction",
+            "title": "Two Opt",
+            "type": "boolean"
+          }
+        },
+        "title": "Parameters_CLRP_TWOLEVEL",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "CLRP_ALNS",
+      "name": "跨仓客户破坏修复与路线搜索",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "clrp"
+      ],
+      "groups": [
+        "G07",
+        "G08"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S03",
+        "S12",
+        "S13"
+      ],
+      "identity": {
+        "formulation": "depot_assignment_and_capacitated_routes",
+        "procedure": "adaptive_destroy_repair",
+        "solver": "SCIP/Python",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "采用分层选址分配与路线构造初始化，随后执行客户或仓库破坏、带扰动的修复、权重更新与退火接受，并做路线局部改进。它是当前简化ALNS实现，所有阶段共享预算；保留仓库容量、车辆容量与原路线费用。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "CLRP_ALNS",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "first_complete_capacity_routes_before_destroy_repair",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "clrp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "outer_fraction": {
+            "default": 0.25,
+            "description": "Budget fraction for depot/assignment initialization",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Outer Fraction",
+            "type": "number"
+          },
+          "outer_time_cap_s": {
+            "default": 20.0,
+            "description": "Maximum seconds for the outer assignment solve",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Outer Time Cap S",
+            "type": "number"
+          },
+          "two_opt": {
+            "default": true,
+            "description": "Apply same-depot route 2-opt after construction",
+            "title": "Two Opt",
+            "type": "boolean"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ALNS iterations; null=max(50,5*customers)",
+            "title": "Max Iterations"
+          },
+          "destroy_size": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Customers removed per step; null=floor(sqrt(customers)), at least one",
+            "title": "Destroy Size"
+          },
+          "search_fraction": {
+            "default": 0.95,
+            "description": "Total budget share for ALNS pool generation/search",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          },
+          "temperature_fraction": {
+            "default": 0.02,
+            "description": "Initial annealing temperature as a fraction of best cost",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Temperature Fraction",
+            "type": "number"
+          },
+          "cooling_steps": {
+            "default": 20.0,
+            "description": "Annealing temperature divisor uses 1+iteration/cooling_steps",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Cooling Steps",
+            "type": "number"
+          },
+          "adaptation_rate": {
+            "default": 0.1,
+            "description": "Operator weight exponential update rate",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Adaptation Rate",
+            "type": "number"
+          },
+          "repair_noise": {
+            "default": 0.01,
+            "description": "Randomized repair cost noise fraction",
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Repair Noise",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_CLRP_ALNS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "GUB_CP",
+      "name": "多重覆盖与GUB计数原生CP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "gub"
+      ],
+      "groups": [
+        "G11",
+        "G13",
+        "G14"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S04"
+      ],
+      "identity": {
+        "formulation": "boolean_cover_and_group_counts",
+        "procedure": "direct_search",
+        "solver": "CP-SAT",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "直接用布尔变量、多重覆盖计数和分组上限表达GUB覆盖模型，再由CP-SAT搜索。保留覆盖需求大于1及组上限的一般形式；当前后端为CP-SAT，没有可选Chuffed或Gecode。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "GUB_CP_SAT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_CP_first_solution_then_original_recovery",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "gub"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "solve_fraction": {
+            "default": 0.8,
+            "description": "Native CP solve share before full original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Solve Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_GUB_CP",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "GUB_LR",
+      "name": "GUB拉格朗日松弛、修复与交换",
+      "priority": "P1",
+      "layer": "domain",
+      "families": [
+        "gub"
+      ],
+      "groups": [
+        "G11",
+        "G13",
+        "G14"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S15"
+      ],
+      "identity": {
+        "formulation": "gub_separable_cover_relaxation",
+        "procedure": "subgradient_and_feasible_repair",
+        "solver": "Python/SCIP-recovery",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "松弛覆盖约束，求解保留GUB分组上限的分离子问题，以次梯度更新乘子，并用修复、交换和冗余列删除生成原问题可行解。当前实现未包含完整作者2FNLS或路径重连算法；可行解按原约束验解。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "GUB_LR",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "first_cover_repair_before_cost_pruning",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "gub"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Lagrangian iterations; null=max(30,2*cover_rows)",
+            "title": "Max Iterations"
+          },
+          "step_size": {
+            "default": 1.0,
+            "description": "Initial projected subgradient step",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Step Size",
+            "type": "number"
+          },
+          "step_decay": {
+            "default": 0.5,
+            "description": "Power of (iteration+1) in subgradient step decay",
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Step Decay",
+            "type": "number"
+          },
+          "search_fraction": {
+            "default": 0.75,
+            "description": "Lagrangian search/repair share of total budget",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_GUB_LR",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "GUB_CORE",
+      "name": "完整LP引导核心变量集扩张",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "gub"
+      ],
+      "groups": [
+        "G11",
+        "G13",
+        "G14"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S15"
+      ],
+      "identity": {
+        "formulation": "original_variable_core_MILP",
+        "procedure": "LP_guided_core_expansion",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "先解完整LP松弛，依据LP支持和成本构造原变量核心集，暂时固定核心集外变量为零，再逐步扩大核心集并解受限MIP。受限核心集的界不作为原问题全局界；不是预生成图样或路线列池。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "GUB_CORE",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "first_original_integral_LP_or_core_candidate",
+        "C_bound_mechanism": "complete_LP_relaxation_bound_and_unrestricted_final_core_bound_only",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "gub"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "relaxation_fraction": {
+            "default": 0.2,
+            "description": "Budget fraction for the full LP relaxation",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Relaxation Fraction",
+            "type": "number"
+          },
+          "initial_core_fraction": {
+            "default": 0.1,
+            "description": "Extra core fraction beyond positive LP support",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Core Fraction",
+            "type": "number"
+          },
+          "expansion_factor": {
+            "default": 2.0,
+            "description": "Multiplicative core expansion",
+            "exclusiveMinimum": 1,
+            "maximum": 100,
+            "title": "Expansion Factor",
+            "type": "number"
+          },
+          "subproblem_time_s": {
+            "default": 10.0,
+            "description": "Maximum seconds per restricted core solve",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum core expansions",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          }
+        },
+        "title": "Parameters_GUB_CORE",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "HUB_SWAP",
+      "name": "枢纽交换与客户指派MIP邻域",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "hub"
+      ],
+      "groups": [
+        "G12"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S03",
+        "S16"
+      ],
+      "identity": {
+        "formulation": "complete_original_hub_MILP",
+        "procedure": "hub_swap_and_assignment_neighborhoods",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "在完整模型内生成种子，再交换枢纽并重优化流和网络边，交替释放单客户指派邻域。保留全部OD流、固定枢纽数及不完全枢纽边数等原约束；邻域界不作为原问题全局界。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "HUB_SWAP",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "initial_full_model_first_verified_solution",
+        "C_bound_mechanism": "initial_full_model_bound_only; restricted bounds excluded",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "hub"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "initial_fraction": {
+            "default": 0.3,
+            "description": "Initial complete-model solve share",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Fraction",
+            "type": "number"
+          },
+          "subproblem_time_s": {
+            "default": 5.0,
+            "description": "Maximum seconds per hub/assignment neighborhood",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum pairs of hub and assignment neighborhoods",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "stall_limit": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Stale hub moves; null=max(4,nodes)",
+            "title": "Stall Limit"
+          }
+        },
+        "title": "Parameters_HUB_SWAP",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "STPRBH_LAYER",
+      "name": "预算与跳数约束层图MILP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "stprbh"
+      ],
+      "groups": [
+        "G15",
+        "G16"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S17"
+      ],
+      "identity": {
+        "formulation": "complete_hop_layered_MILP",
+        "procedure": "direct_search_and_original_recovery",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "将根节点、跳数层和边选择构造成完整层图MILP，保留原投资预算与节点收益，再恢复原树并检查连通、跳数和成本。层数与图规模会增加构模负担；并非已接入外部作者branch-and-cut。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "STPRBH_LAYER",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "layered_model_first_solution_then_original_recovery",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "stprbh"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "solve_fraction": {
+            "default": 0.85,
+            "description": "Budget fraction for the layered model before original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Solve Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_STPRBH_LAYER",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "STPRBH_LNS",
+      "name": "预算／跳数可行树增长与重启",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "stprbh"
+      ],
+      "groups": [
+        "G15",
+        "G16"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S17",
+        "S03"
+      ],
+      "identity": {
+        "formulation": "rooted_budget_hop_tree",
+        "procedure": "randomized_tree_growth_restarts",
+        "solver": "Python/SCIP-recovery",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "从根树出发，通过满足预算和跳数的路径增长收集收益，采用候选限制与随机重启。当前实现没有完整的删树重接大邻域；保留原根、原预算及原跳数，并恢复完整原变量验解。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "STPRBH_RTG",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "initial_root_only_tree_before_growth",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "stprbh"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "max_restarts": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Tree growth restarts; null=max(20,nodes)",
+            "title": "Max Restarts"
+          },
+          "rcl_size": {
+            "default": 4,
+            "description": "Size of the randomized growth restricted candidate list",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Rcl Size",
+            "type": "integer"
+          },
+          "search_fraction": {
+            "default": 0.8,
+            "description": "Growth share before full original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_STPRBH_LNS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "SUKP_CP",
+      "name": "集合并联动与容量原生CP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "sukp"
+      ],
+      "groups": [
+        "G17",
+        "G18"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S04"
+      ],
+      "identity": {
+        "formulation": "set_union_boolean_linking",
+        "procedure": "direct_search",
+        "solver": "CP-SAT",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "用物品选择及元素使用布尔变量，以AddMaxEquality表达一个元素是否被任一已选物品使用，并保留元素并集重量容量和物品收益。共享元素只计一次重量；当前执行后端为CP-SAT。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "SUKP_CP_SAT",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "native_CP_first_solution_then_original_recovery",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "sukp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "solve_fraction": {
+            "default": 0.8,
+            "description": "Native CP solve share before full original-witness recovery",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Solve Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_SUKP_CP",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "SUKP_TS",
+      "name": "并集增量贪心与增删交换Tabu",
+      "priority": "P1",
+      "layer": "domain",
+      "families": [
+        "sukp"
+      ],
+      "groups": [
+        "G17",
+        "G18"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S18",
+        "S19"
+      ],
+      "identity": {
+        "formulation": "set_union_item_selection",
+        "procedure": "tabu_add_drop_swap",
+        "solver": "Python/SCIP-recovery",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "以新增并集重量衡量贪心选择，再对物品增加、删除和交换执行禁忌搜索，维护共享元素使用次数。按原并集容量与收益核验，不能将物品重量独立相加替代共享元素重量。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+      ],
+      "method_id": "SUKP_TS",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": false,
+        "F_stop_mechanism": "initial_empty_union_before_greedy_and_tabu_search",
+        "C_bound_mechanism": "no_reviewed_engine_reported_original_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "sukp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "max_iterations": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Tabu steps; null=max(40,5*items)",
+            "title": "Max Iterations"
+          },
+          "tabu_tenure": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Tabu tenure; null=max(3,floor(sqrt(items)))",
+            "title": "Tabu Tenure"
+          },
+          "search_fraction": {
+            "default": 0.8,
+            "description": "Search share before final verification",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_SUKP_TS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "SUKP_LNS",
+      "name": "共享元素物品块固定—优化",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "sukp"
+      ],
+      "groups": [
+        "G17",
+        "G18"
+      ],
+      "independent_method": false,
+      "parent": "U09",
+      "source_ids": [
+        "S03"
+      ],
+      "identity": {
+        "formulation": "complete_original_set_union_MILP",
+        "procedure": "overlap_block_fix_and_optimize",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "依据集合重叠释放有关联的物品及元素变量，固定其余整数选择，在完整容量和原约束下重新优化。种子、全部邻域与恢复共享预算；固定变量后的子问题界不属于原问题全局界。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "SUKP_FO",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "initial_full_model_first_verified_solution",
+        "C_bound_mechanism": "initial_full_model_bound_only; restricted bounds excluded",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "sukp"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "initial_fraction": {
+            "default": 0.3,
+            "description": "Fraction of total budget for internal feasible initialization",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Fraction",
+            "type": "number"
+          },
+          "initial_time_cap_s": {
+            "default": 30.0,
+            "description": "Maximum seconds for initialization, within the total budget",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Initial Time Cap S",
+            "type": "number"
+          },
+          "subproblem_time_s": {
+            "default": 10.0,
+            "description": "Maximum seconds per neighborhood",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000.0,
+            "title": "Subproblem Time S",
+            "type": "number"
+          },
+          "max_iterations": {
+            "default": 1000,
+            "description": "Maximum neighborhood subsolves",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "stall_cycles": {
+            "default": 2,
+            "description": "Stop after this many cycles without improvement",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Stall Cycles",
+            "type": "integer"
+          }
+        },
+        "title": "Parameters_SUKP_LNS",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "CTRL_AUTOMATON",
+      "name": "驻留自动机扩展与连续状态MILP",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "control"
+      ],
+      "groups": [
+        "G19"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S20",
+        "S21"
+      ],
+      "identity": {
+        "formulation": "dwell_automaton_flow_and_continuous_states",
+        "procedure": "direct_search",
+        "solver": "SCIP",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "在完整场景控制模型上增加精确驻留自动机流扩展，保留全部连续状态、公共模式序列、切换次数、模式占用约束及原终端目标。没有将连续状态离散成网格；自动机规模和恢复成本计入预算。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "CTRL_AUTOMATON",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "automaton_first_solution_then_original_projection",
+        "C_bound_mechanism": "exact_alternative_model_global_bound",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "control"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          }
+        },
+        "title": "Parameters_CTRL_AUTOMATON",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    },
+    {
+      "id": "CTRL_BLOCK",
+      "name": "模式分块、边界调整与完整场景重放",
+      "priority": "P2",
+      "layer": "domain",
+      "families": [
+        "control"
+      ],
+      "groups": [
+        "G19"
+      ],
+      "independent_method": true,
+      "parent": null,
+      "source_ids": [
+        "S03",
+        "S20"
+      ],
+      "identity": {
+        "formulation": "shared_mode_sequence_and_continuous_states",
+        "procedure": "mode_block_and_boundary_search",
+        "solver": "SCIP/Python",
+        "fixed_configuration": "registered_defaults_and_task_overlay"
+      },
+      "description": "先在完整模型上生成可行模式序列，再尝试模式块替换和边界移动，通过全部场景状态重放及原约束检查评价候选。保留同一非预见模式序列与最坏场景目标；当前不是作者凸终端控制算法的完整复现。",
+      "limitations": [
+        "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+        "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+      ],
+      "method_id": "CTRL_BLOCK",
+      "interface_version": "orpick-tool-call-v1",
+      "task_capability": {
+        "F": true,
+        "Q": true,
+        "C": true,
+        "F_stop_mechanism": "initial_full_model_first_verified_solution",
+        "C_bound_mechanism": "initial_full_model_bound_only; restricted bounds excluded",
+        "C_evidence_standard": "solver_reported",
+        "C_target_attainment_guaranteed": false,
+        "requires_instance_and_runtime_preflight": true,
+        "independent_exact_proof_supported": false
+      },
+      "input_families": [
+        "control"
+      ],
+      "parameter_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "default": 0,
+            "description": "Native/random search seed; never a reference-solution selector",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "relative_gap": {
+            "default": 0.0,
+            "description": "Relative MIP/CP stopping gap; all original constraints remain",
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "title": "Relative Gap",
+            "type": "number"
+          },
+          "initial_fraction": {
+            "default": 0.3,
+            "description": "Initial shared-scenario feasible solve share",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Initial Fraction",
+            "type": "number"
+          },
+          "search_fraction": {
+            "default": 0.8,
+            "description": "Total budget share for initialization and sequence search",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "title": "Search Fraction",
+            "type": "number"
+          },
+          "max_sweeps": {
+            "default": 1000,
+            "description": "Maximum full mode-block/boundary search sweeps",
+            "maximum": 1000000,
+            "minimum": 1,
+            "title": "Max Sweeps",
+            "type": "integer"
+          }
+        },
+        "title": "Parameters_CTRL_BLOCK",
+        "type": "object"
+      },
+      "requires_agent_code_adaptation": false,
+      "selection_policy": "orpick-benchmark-v1"
+    }
+  ],
+  "benchmark_pool": {
+    "schema_version": "orpick-benchmark-pool-v1",
+    "pool_id": "orpick-benchmark-v1",
+    "date": "2026-11-09",
+    "status": "author_confirmed",
+    "general_ids": [
+      "U01",
+      "U02",
+      "U03",
+      "U05",
+      "U08",
+      "U10",
+      "U11",
+      "U12",
+      "U14"
+    ],
+    "domain_ids": {
+      "mlclsp": [
+        "LOT_EXT",
+        "LOT_FO"
+      ],
+      "mwcs": [
+        "MWCS_CUT",
+        "MWCS_LNS"
+      ],
+      "batch": [
+        "BATCH_CP",
+        "BATCH_SLOT",
+        "BATCH_ILS"
+      ],
+      "qsap": [
+        "QSAP_CP",
+        "QSAP_TS"
+      ],
+      "cut": [
+        "CUT_LBBD",
+        "CUT_PATTERN_LNS"
+      ],
+      "clrp": [
+        "CLRP_TWOLEVEL",
+        "CLRP_ALNS"
+      ],
+      "gub": [
+        "GUB_CP",
+        "GUB_LR",
+        "GUB_CORE"
+      ],
+      "hub": [
+        "HUB_SWAP"
+      ],
+      "stprbh": [
+        "STPRBH_LAYER",
+        "STPRBH_LNS"
+      ],
+      "sukp": [
+        "SUKP_CP",
+        "SUKP_TS",
+        "SUKP_LNS"
+      ],
+      "control": [
+        "CTRL_AUTOMATON",
+        "CTRL_BLOCK"
+      ]
+    },
+    "solver_configuration_choice": false,
+    "parameter_policy": "registered_defaults_with_deterministic_instance_resolution_and_task_C_gap_overlay",
+    "aliases": {
+      "QSAP_QIP": "U10",
+      "LOT_BEND": "U11",
+      "HUB_BEND": "U11",
+      "CTRL_DECOMP": "U11"
+    },
+    "excluded": {
+      "U04": "SCIP_configuration_axis_deferred",
+      "U06": "SCIP_configuration_axis_deferred",
+      "U07": "SCIP_configuration_axis_deferred",
+      "U13": "second_MiniZinc_backend_deferred",
+      "U09": "generic_neighborhood_covered_by_U08_and_domain_FO",
+      "CUT_POOL": "pregenerated_column_pool_axis_deferred",
+      "CLRP_ROUTEPOOL": "pregenerated_column_pool_axis_deferred",
+      "U15": "commercial_backend_previously_shelved"
+    },
+    "recipes": [
+      {
+        "id": "U01",
+        "name": "完整混合整数线性模型＋SCIP默认搜索",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "direct_search",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将题目数学前端生成的完整混合整数线性模型交给SCIP，使用注册默认搜索配置。模型包含原问题的全部约束，以及表达原问题所需的二元、整数和连续变量。\n整数决策与连续决策在完整模型中一起求解，不额外构造局部邻域或整数主问题／连续子问题分解。适用于希望直接在现有完整线性表示上搜索的情况。\nF按首解机制停止；Q改善原目标；C使用完整原问题的合格全局界核验。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U02",
+        "name": "完整混合整数线性模型＋HiGHS搜索",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "direct_search",
+          "solver": "HiGHS",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将完整混合整数线性模型交给HiGHS求解，保留原约束、目标方向和原目标单位。返回的变量值恢复到原问题后，统一验解。\n这条配方提供完整线性模型上的HiGHS搜索路径，不改变问题表示，也不自动拆分业务子问题。选择时应结合实例结构判断，不能仅凭模型规模或引擎名称推断优胜。\n该路径须通过数值范围和运行检查。F使用当前原生首个改善解的停止机制；Q按原目标质量评价；C检查可映射到原单位的合格全局界。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U03",
+        "name": "完整混合整数线性模型＋CBC搜索",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "direct_search",
+          "solver": "CBC",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "通过CBC求解完整混合整数线性模型。当前桥接仅接受seed=0作为兼容占位，不表示CBC原生随机种子已受控。\nF模式保留原可行域，将原生搜索目标置零，以获得可行方案；随后重新计算原目标，仅作为描述信息保留，不用于F排名。此时原目标不直接引导搜索，“零目标已最优”也不能证明原目标最优。\nQ和C使用原目标搜索。交付方案须通过原题验解，C还须满足原问题全局界和gap要求。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U05",
+        "name": "精确整数约束模型＋CP-SAT搜索",
+        "identity": {
+          "formulation": "lossless_integer_representation",
+          "procedure": "direct_search",
+          "solver": "CP-SAT",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将能够无损转换的模型表示为有限整数域变量、整数系数线性约束和目标函数，再交给CP-SAT求解。转换须通过精确性、变量域、系数及约束活动范围检查。\n适用条件是原问题能够被该整数表示准确表达。不能通过任意舍入或离散化真实连续决策来满足工具条件；二元变量较多本身也不构成性能优势保证。\n求解结果须恢复为原问题方案并验解。F采用首解停止；Q按原目标评价；C使用符合原问题要求的数值证据核验。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U08",
+        "name": "内部首解初始化＋二元Hamming邻域搜索",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "local_branching",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "先在完整原模型上使用SCIP的FEASIBILITY配置生成可行种子，再添加Hamming距离约束，限制至多一定数量的二元决策与当前解不同，并在这个邻域内继续求解。\n所有原约束仍然保留。该机制适用于存在二元决策、且局部改变这些选择可能改善目标的情况；如果获得首个可行种子本身就很困难，邻域阶段可能尚未开始。\n种子必须在同一预算内生成，不提供外部参考方案。F可能在初始化首解处结束；Q可继续邻域改进。邻域约束缩小了搜索范围，因此邻域界不能用来证明原问题全局最优；C只能使用符合要求的初始全模型证据。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U10",
+        "name": "原生二次／双线性模型＋SCIP搜索",
+        "identity": {
+          "formulation": "native_quadratic_or_bilinear",
+          "procedure": "direct_search_and_original_recovery",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "针对以下三类已注册输入，直接构造具体的二次或双线性表示，再交给SCIP求解：\n二次半指派问题：保留二元指派变量，在目标函数中直接表达两个指派变量的乘积成本，并保留每个对象只能选择一个服务位置等原约束。\n开放切割问题：用二进制位表示每个模式中的产品件数，在需求约束中直接表达“件数编码变量×模式重复次数”的双线性乘积，保留机器长度、模式启用及其他原约束。\n多场景控制问题：消去显式表示“模式选择×状态”的辅助变量及对应乘积包络约束，在相关方程中直接写入模式变量与状态变量的双线性乘积，保留全部场景和原问题语义。\n这条配方不对任意模型自动生成新表示。选择时可考察直接表达乘积是否能减少辅助变量和线性化约束，同时考虑非线性搜索及原变量恢复的代价；模型更小不自动意味着更容易求解。\n返回结果须恢复为完整原问题方案并验解。C还须核验该等价表示产生的界是否能正确映射到原目标单位。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U11",
+        "name": "整数主问题＋完整连续补救LP的Benders分解",
+        "identity": {
+          "formulation": "integer_master_and_continuous_LP_recourse",
+          "procedure": "benders_decomposition",
+          "solver": "SCIP/HiGHS",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "对完整线性模型按变量类型划分：整数变量进入SCIP主问题；固定整数决策后，全部连续变量及相关约束组成一个完整线性规划，由HiGHS求解，再据此生成可行性割或最优性割，更新主问题。\n适用于可以将离散决策与线性连续补救明确分离的模型。选择时应考察整数主问题的规模和强度、连续LP的规模，以及生成有效割的条件。\n当前实现将连续部分作为一个完整LP处理，不自动按场景拆成多个独立LP，也不提供场景并行。主从模型准备及所有迭代共享预算。\n原问题可行方案与C证据分别核验。一次主问题的停止gap不是最终原问题gap；C的全局界须满足有效主松弛与必要的LP对偶核验条件。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U12",
+        "name": "MiniZinc整数约束模型＋Chuffed搜索",
+        "identity": {
+          "formulation": "lossless_integer_representation",
+          "procedure": "compile_solve_and_recover",
+          "solver": "MiniZinc/Chuffed",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将通过无损整数转换的线性约束模型写成MiniZinc模型，由Chuffed求解，再恢复原问题变量。变量域、系数和约束活动范围须通过当前后端的整数范围检查。\n对二次半指派输入，先用二元乘积辅助变量及精确逻辑约束表达二次成本，再进入整数约束前端；不直接将未转换的二次目标交给该接口。\n选择时应考察整数域和约束表达是否适合此编译与搜索路径。F使用满足性求解，随后重新计算原目标，因此原目标不直接引导此时的搜索；Q按交付原目标评价。\nC当前依赖完整精确转换、正常返回的合格最优终态及原题验证。中间可行解本身不构成完整最优性证据。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "U14",
+        "name": "完整MILP自动结构检测＋GCG分解求解",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "automatic_structure_detection_and_decomposition",
+          "solver": "GCG",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将完整混合整数线性模型导出后，调用GCG检测约束矩阵中的分块与耦合结构，并执行其实际采用的重构和求解过程，随后恢复原问题方案。\n这条配方让引擎在运行时寻找可利用的分解结构，不预先指定业务分块，也不保证检测到可用结构或实际应用分解。选择时应考察矩阵中是否存在值得交给自动检测处理的结构。\n检测到候选结构与实际采用分解重构必须分开记录。导出、检测、搜索和恢复共享预算，不能将检测与搜索上限相加作为额外时间。\n返回方案按原题验解；C仍须取得合格的原问题全局界并通过共同gap检查，结构检测成功本身不构成最优性证据。",
+        "limitations": [
+          "适用与运行检查不保证预算内成功；参数由控制器固定，模型仅选择配方ID。"
+        ]
+      },
+      {
+        "id": "LOT_EXT",
+        "name": "生产到消耗流扩展模型＋SCIP",
+        "identity": {
+          "formulation": "production_consumption_flow_extension",
+          "procedure": "direct_search",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "在完整多层批量计划模型上增加生产到消耗的流变量及联动约束，保留BOM、资源、准备和加班约束，再求解扩展模型。更大的表示可能改善松弛，也增加构模与搜索成本；按原变量恢复并验解。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "LOT_FO",
+        "name": "产品／时间窗分块固定—优化",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "product_and_time_window_fix_and_optimize",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "先在同一预算内生成完整可行种子，再按单产品全时域或跨产品滑动时间窗释放准备变量，固定其余整数决策并优化全部连续决策。所有原约束保留；受限邻域的界不能作为原问题全局界。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "MWCS_CUT",
+        "name": "整数解连通割迭代＋SCIP",
+        "identity": {
+          "formulation": "connectivity_cut_MILP",
+          "procedure": "integer_connectivity_separation",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "对自由根、非空的节点加权连通子图进行整数解连通分离，逐轮加入连通割后重求模型。保留正负权重及原问题连通要求；这是当前整数解割循环，未接入SCIPJack或其分数解分离实现。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "MWCS_LNS",
+        "name": "连通增长、路径连接与剪枝搜索",
+        "identity": {
+          "formulation": "connected_subgraph",
+          "procedure": "multistart_connected_growth_and_pruning",
+          "solver": "Python/SCIP-recovery",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "从不同起点构造连通子图，通过考虑负权代价的路径连接节点，再移除不破坏连通性的负收益节点。当前实现为多起点增长与剪枝，未实现完整的大邻域破坏重连；完整原方案恢复与验解计入同一预算。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "BATCH_CP",
+        "name": "可选区间与NoOverlap原生批处理CP",
+        "identity": {
+          "formulation": "optional_interval_batch_model",
+          "procedure": "direct_search",
+          "solver": "CP-SAT",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "按作业族、批容量和机器构造批分配及可选区间，用NoOverlap表达机器不重叠，保留释放时间及加权拖期目标。搜索完成后恢复原始排程和目标辅助量，再通过原题验解；区别于线性IR的通用整数转换。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "BATCH_SLOT",
+        "name": "批次槽位MILP＋SCIP",
+        "identity": {
+          "formulation": "batch_slot_MILP",
+          "procedure": "direct_search",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "采用显式批次槽、作业批分配和机器顺序变量表达原批处理问题，保留不兼容族、容量、释放时间和加权拖期目标。它提供与默认MILP及原生区间CP不同的表示，构模和恢复均计入预算。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "BATCH_ILS",
+        "name": "规则排程构造与作业顺序扰动",
+        "identity": {
+          "formulation": "job_order_and_batch_dispatch",
+          "procedure": "randomized_order_perturbation",
+          "solver": "Python/SCIP-recovery",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "按交期、释放时间和权重构造作业顺序，同族合批并派往最早可用机器，再通过交换或打乱作业顺序重复构造。当前实现不包含完整作者PILS的批移动邻域；仅交付通过原题约束与加权拖期重算的完整排程。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "QSAP_CP",
+        "name": "客户多值变量与成对代价原生CP",
+        "identity": {
+          "formulation": "finite_domain_assignment_and_pair_costs",
+          "procedure": "direct_search",
+          "solver": "CP-SAT",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "以客户的有限服务器选择变量及布尔关联表达唯一指派和成对成本，精确缩放成本后交给CP-SAT。保留同服务器及跨服务器二次成本；不同于通用线性化IR转换和SCIP原生二次表示。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "QSAP_TS",
+        "name": "单客户／成对重指派Tabu搜索",
+        "identity": {
+          "formulation": "assignment_with_pair_costs",
+          "procedure": "tabu_reassignment",
+          "solver": "Python/SCIP-recovery",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "从贪心指派出发，用禁忌表控制单客户重指派，并周期性检查采样的成对移动。每次按完整成对成本评价，不删除跨服务器作用；原变量恢复与验解占用同一预算，当前成本评估开销随规模增加。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "CUT_LBBD",
+        "name": "有限整数主问题与逻辑no-good割分解",
+        "identity": {
+          "formulation": "finite_integer_master_and_continuous_feasibility_LP",
+          "procedure": "logic_based_feasibility_decomposition",
+          "solver": "SCIP/HiGHS",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将有限整数图样配置放入主问题，连续追索检查完整生产可行性；遇到不可行整数配置时加入精确no-good割。当前没有复现领域论文的专用强逻辑割；各轮主从求解、完整方案恢复与验解共享预算。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "CUT_PATTERN_LNS",
+        "name": "图样槽分块固定—优化",
+        "identity": {
+          "formulation": "complete_original_MILP",
+          "procedure": "pattern_slot_fix_and_optimize",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "在完整可行种子上逐次释放一个或相邻图样槽的启用、重复次数及件数编码变量，固定其他整数决策，保留开放端连续余量和全部原约束。受限子问题最优及其界不代表原问题全局最优。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "CLRP_TWOLEVEL",
+        "name": "选址分配MIP＋最近邻与2-opt路线构造",
+        "identity": {
+          "formulation": "depot_assignment_and_capacitated_routes",
+          "procedure": "two_level_construction",
+          "solver": "SCIP/Python",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "先用完整仓库容量约束的选址分配MIP确定外层决策，再按最近邻构造同仓往返的容量可行路线并执行2-opt。保留原距离矩阵、开仓费用和每路线固定费用；当前没有接入成熟CVRP作者组件。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "CLRP_ALNS",
+        "name": "跨仓客户破坏修复与路线搜索",
+        "identity": {
+          "formulation": "depot_assignment_and_capacitated_routes",
+          "procedure": "adaptive_destroy_repair",
+          "solver": "SCIP/Python",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "采用分层选址分配与路线构造初始化，随后执行客户或仓库破坏、带扰动的修复、权重更新与退火接受，并做路线局部改进。它是当前简化ALNS实现，所有阶段共享预算；保留仓库容量、车辆容量与原路线费用。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "GUB_CP",
+        "name": "多重覆盖与GUB计数原生CP",
+        "identity": {
+          "formulation": "boolean_cover_and_group_counts",
+          "procedure": "direct_search",
+          "solver": "CP-SAT",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "直接用布尔变量、多重覆盖计数和分组上限表达GUB覆盖模型，再由CP-SAT搜索。保留覆盖需求大于1及组上限的一般形式；当前后端为CP-SAT，没有可选Chuffed或Gecode。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "GUB_LR",
+        "name": "GUB拉格朗日松弛、修复与交换",
+        "identity": {
+          "formulation": "gub_separable_cover_relaxation",
+          "procedure": "subgradient_and_feasible_repair",
+          "solver": "Python/SCIP-recovery",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "松弛覆盖约束，求解保留GUB分组上限的分离子问题，以次梯度更新乘子，并用修复、交换和冗余列删除生成原问题可行解。当前实现未包含完整作者2FNLS或路径重连算法；可行解按原约束验解。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "GUB_CORE",
+        "name": "完整LP引导核心变量集扩张",
+        "identity": {
+          "formulation": "original_variable_core_MILP",
+          "procedure": "LP_guided_core_expansion",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "先解完整LP松弛，依据LP支持和成本构造原变量核心集，暂时固定核心集外变量为零，再逐步扩大核心集并解受限MIP。受限核心集的界不作为原问题全局界；不是预生成图样或路线列池。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "HUB_SWAP",
+        "name": "枢纽交换与客户指派MIP邻域",
+        "identity": {
+          "formulation": "complete_original_hub_MILP",
+          "procedure": "hub_swap_and_assignment_neighborhoods",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "在完整模型内生成种子，再交换枢纽并重优化流和网络边，交替释放单客户指派邻域。保留全部OD流、固定枢纽数及不完全枢纽边数等原约束；邻域界不作为原问题全局界。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "STPRBH_LAYER",
+        "name": "预算与跳数约束层图MILP",
+        "identity": {
+          "formulation": "complete_hop_layered_MILP",
+          "procedure": "direct_search_and_original_recovery",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "将根节点、跳数层和边选择构造成完整层图MILP，保留原投资预算与节点收益，再恢复原树并检查连通、跳数和成本。层数与图规模会增加构模负担；并非已接入外部作者branch-and-cut。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "STPRBH_LNS",
+        "name": "预算／跳数可行树增长与重启",
+        "identity": {
+          "formulation": "rooted_budget_hop_tree",
+          "procedure": "randomized_tree_growth_restarts",
+          "solver": "Python/SCIP-recovery",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "从根树出发，通过满足预算和跳数的路径增长收集收益，采用候选限制与随机重启。当前实现没有完整的删树重接大邻域；保留原根、原预算及原跳数，并恢复完整原变量验解。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "SUKP_CP",
+        "name": "集合并联动与容量原生CP",
+        "identity": {
+          "formulation": "set_union_boolean_linking",
+          "procedure": "direct_search",
+          "solver": "CP-SAT",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "用物品选择及元素使用布尔变量，以AddMaxEquality表达一个元素是否被任一已选物品使用，并保留元素并集重量容量和物品收益。共享元素只计一次重量；当前执行后端为CP-SAT。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "SUKP_TS",
+        "name": "并集增量贪心与增删交换Tabu",
+        "identity": {
+          "formulation": "set_union_item_selection",
+          "procedure": "tabu_add_drop_swap",
+          "solver": "Python/SCIP-recovery",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "以新增并集重量衡量贪心选择，再对物品增加、删除和交换执行禁忌搜索，维护共享元素使用次数。按原并集容量与收益核验，不能将物品重量独立相加替代共享元素重量。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "当前只支持F/Q，不提供已登记的求解器原问题全局界。"
+        ]
+      },
+      {
+        "id": "SUKP_LNS",
+        "name": "共享元素物品块固定—优化",
+        "identity": {
+          "formulation": "complete_original_set_union_MILP",
+          "procedure": "overlap_block_fix_and_optimize",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "依据集合重叠释放有关联的物品及元素变量，固定其余整数选择，在完整容量和原约束下重新优化。种子、全部邻域与恢复共享预算；固定变量后的子问题界不属于原问题全局界。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "CTRL_AUTOMATON",
+        "name": "驻留自动机扩展与连续状态MILP",
+        "identity": {
+          "formulation": "dwell_automaton_flow_and_continuous_states",
+          "procedure": "direct_search",
+          "solver": "SCIP",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "在完整场景控制模型上增加精确驻留自动机流扩展，保留全部连续状态、公共模式序列、切换次数、模式占用约束及原终端目标。没有将连续状态离散成网格；自动机规模和恢复成本计入预算。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      },
+      {
+        "id": "CTRL_BLOCK",
+        "name": "模式分块、边界调整与完整场景重放",
+        "identity": {
+          "formulation": "shared_mode_sequence_and_continuous_states",
+          "procedure": "mode_block_and_boundary_search",
+          "solver": "SCIP/Python",
+          "fixed_configuration": "registered_defaults_and_task_overlay"
+        },
+        "description": "先在完整模型上生成可行模式序列，再尝试模式块替换和边界移动，通过全部场景状态重放及原约束检查评价候选。保留同一非预见模式序列与最坏场景目标；当前不是作者凸终端控制算法的完整复现。",
+        "limitations": [
+          "F在首个完整原方案通过原题验解后停止；构造、恢复和验解共享预算。",
+          "C仅使用已登记的原问题全局界；受限邻域界不作全局证据。"
+        ]
+      }
+    ]
+  },
+  "units": "ToolResult.objective and bound use original business units",
+  "time": "Observation.t includes input validation/build, preflight, execution, recovery and verification",
+  "hard_resource_guard": "existing cpu8 process-tree time/memory guard required for production"
+}

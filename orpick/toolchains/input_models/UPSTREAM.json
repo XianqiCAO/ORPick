@@ -1,0 +1,44 @@
+{
+  "mlclsp": {
+    "source": "outputs/orpick_mlclsp20_20261031_01/native_models.py",
+    "source_sha256": "6bfd039b8e2b59ec4c5a2b9a3dcdd43597dec3a9fea60faab93ad7b28c25606e",
+    "functions": [
+      "validate",
+      "build_model",
+      "check_decision"
+    ],
+    "generated_sha256": "8cac86025eac46b730b29ff3c67c01656e3a2dd6e854d151a5e1826eff273079"
+  },
+  "mwcs": {
+    "source": "outputs/orpick_mwcs20_20261031_01/native_models.py",
+    "source_sha256": "ca917932117f11841ce56b792a1576737e32393a269e9d09afe02712ed164324",
+    "functions": [
+      "validate",
+      "build_model",
+      "check_nodes",
+      "check_decision"
+    ],
+    "generated_sha256": "8c4462a20bf85c508c93c4c243bc4c6a47f67ec968e03238fb3ce3d315c2aa27"
+  },
+  "clrp": {
+    "source": "outputs/orpick_clrp20_20261031_01/native_models.py",
+    "source_sha256": "b250714fb8628c5867c280311f9a85936dfe9fa35687b90924a7df4332b01409",
+    "functions": [
+      "validate",
+      "distance",
+      "arcs",
+      "build_model",
+      "check_routes",
+      "check_decision"
+    ],
+    "generated_sha256": "a0ad31e5b2cc4aba676c52e0a75b59472c229a5880a0e1a370acc5984adbb5a1"
+  },
+  "assignment_cut": {
+    "source": "outputs/orpick_assignment_cut17_20261031_01/input_models.py",
+    "source_sha256": "310a40962240c89748b4c3f97483c93be82af6eeb3b51410733c14fae3e2f724",
+    "functions": [
+      "check_decision"
+    ],
+    "generated_sha256": "d0a828759f62f52501030476abeccadb17948ddaddbc44f35b1f22ce984c68cd"
+  }
+}

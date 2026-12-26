@@ -1,0 +1,52 @@
+{
+  "schema_version": "orpick-instance-v1",
+  "family": "cpmp",
+  "instance_id": "candidate:CPMP-cpmp-cv/data4-7-5",
+  "data": {
+    "stacks": [
+      [
+        11,
+        19,
+        2,
+        25
+      ],
+      [
+        9,
+        18,
+        14,
+        3
+      ],
+      [
+        20,
+        23,
+        17,
+        16
+      ],
+      [
+        6,
+        15,
+        28,
+        21
+      ],
+      [
+        27,
+        8,
+        1,
+        13
+      ],
+      [
+        22,
+        12,
+        10,
+        24
+      ],
+      [
+        4,
+        5,
+        7,
+        26
+      ]
+    ],
+    "capacity": 6
+  }
+}
