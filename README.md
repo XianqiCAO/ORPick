@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://xianqicao.github.io/ORPick/"><img src="https://img.shields.io/badge/Project_Page-ORPick-C0392B?style=flat-square&logo=githubpages&logoColor=white" alt="Project Page"></a>
+  <a href="#main-results"><img src="https://img.shields.io/badge/Leaderboard-ORPick-C0392B?style=flat-square" alt="Leaderboard"></a>
   <a href="#main-results"><img src="https://img.shields.io/badge/Tasks-120_Eval_%7C_136_Train-1E4E79?style=flat-square" alt="Tasks"></a>
   <a href="#repository-layout"><img src="https://img.shields.io/badge/Recipes-35_Parameterized-0F766E?style=flat-square" alt="Recipes"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0_%7C_CC_BY_4.0-475569?style=flat-square" alt="License"></a>
