@@ -436,12 +436,13 @@
     }
     .formula-pill {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.3px;
       background: var(--bg-subtle);
       border: 1px solid var(--rule);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       color: var(--ink);
+      white-space: nowrap;
       overflow-x: auto;
     }
 
@@ -1133,7 +1134,7 @@
               <div class="req-meta">57 Eval Tasks · B &isin; {30 s, 60 s}</div>
               <p>Tests low-latency startup: launch a fast recipe promptly instead of starving the solver with long pre-launch reasoning. The first verified feasible solution is auto-submitted at elapsed time <em>t</em>.</p>
             </div>
-            <div class="formula-pill">S_F = 100 &middot; (1 &minus; t / B) &nbsp;if t &le; B, else 0</div>
+            <div class="formula-pill">S_F = 100 &middot; (1 &minus; t / B) &nbsp;(t &le; B, else 0)</div>
           </div>
 
           <div class="req-card req-q">
@@ -1372,7 +1373,8 @@
           </div>
           <pre class="code-body" id="bibtex-text">@article{cao2026orpick,
   title   = {{ORPick}: Benchmarking {LLM} Agents for Real-Time Solver Control in Operations Research},
-  author  = {Cao, Xianqi and Liu, Yang and Zhou, Tianqi and Yao, Yi and Mei, Yunhe and Li, Shaomin and Chen, Zhe and Zhang, Jianshen and Qi, Yongzhi and Shen, Zuo-Jun Max},
+  author  = {Cao, Xianqi and Liu, Yang and Zhou, Tianqi and Yao, Yi and Mei, Yunhe and
+             Li, Shaomin and Chen, Zhe and Zhang, Jianshen and Qi, Yongzhi and Shen, Zuo-Jun Max},
   journal = {arXiv preprint},
   year    = {2026},
   url     = {https://github.com/XianqiCAO/ORPick}
@@ -1526,18 +1528,18 @@
     ];
 
     const TRADEOFF_DATA = [
-      { name: "GPT 6.2 Sol", tok: 73.4, score: 86.94, lat: 2.9, group: "comm", dx: 0, dy: -11 },
-      { name: "Opus 5.5", tok: 172.8, score: 86.63, lat: 2.2, group: "comm", dx: 0, dy: -11 },
-      { name: "GPT 6 Luna", tok: 295.8, score: 83.59, lat: 3.5, group: "comm", dx: 10, dy: 4 },
-      { name: "GLM-5.3", tok: 103.8, score: 63.25, lat: 4.4, group: "comm", dx: 10, dy: 4 },
-      { name: "Gemini-3.8", tok: 1765.2, score: 63.11, lat: 14.0, group: "comm", dx: -8, dy: 16 },
-      { name: "DS-V4.1", tok: 743.8, score: 59.59, lat: 5.6, group: "comm", dx: 0, dy: -11 },
-      { name: "Qwen-3.6", tok: 939.5, score: 52.47, lat: 5.1, group: "comm", dx: 10, dy: 4 },
-      { name: "Kimi-K3", tok: 610.8, score: 51.65, lat: 13.5, group: "comm", dx: -10, dy: 4, anchor: "end" },
-      { name: "Doubao-2.1", tok: 756.7, score: 42.96, lat: 27.9, group: "comm", dx: 10, dy: 4 },
-      { name: "9B Base (Off)", tok: 54.0, score: 47.63, lat: 3.0, group: "base", dx: 0, dy: 16 },
-      { name: "9B Base (On)", tok: 580.5, score: 35.16, lat: 11.2, group: "base", dx: 0, dy: 16 },
-      { name: "9B + Tree GRPO", tok: 72.7, score: 67.59, lat: 3.8, group: "ours", dx: 0, dy: -13 }
+      { name: "GPT 6.2 Sol", tok: 73.4, score: 86.94, lat: 2.9, group: "comm", dx: 0, dy: -12, anchor: "middle" },
+      { name: "Opus 5.5", tok: 172.8, score: 86.63, lat: 2.2, group: "comm", dx: 0, dy: -12, anchor: "middle" },
+      { name: "GPT 6 Luna", tok: 295.8, score: 83.59, lat: 3.5, group: "comm", dx: 11, dy: 4, anchor: "start" },
+      { name: "GLM-5.3", tok: 103.8, score: 63.25, lat: 4.4, group: "comm", dx: 11, dy: -5, anchor: "start" },
+      { name: "Gemini-3.8", tok: 1765.2, score: 63.11, lat: 14.0, group: "comm", dx: -10, dy: 16, anchor: "end" },
+      { name: "DS-V4.1", tok: 743.8, score: 59.59, lat: 5.6, group: "comm", dx: 0, dy: -12, anchor: "middle" },
+      { name: "Qwen-3.6", tok: 939.5, score: 52.47, lat: 5.1, group: "comm", dx: 11, dy: 4, anchor: "start" },
+      { name: "Kimi-K3", tok: 610.8, score: 51.65, lat: 13.5, group: "comm", dx: -11, dy: 4, anchor: "end" },
+      { name: "Doubao-2.1", tok: 756.7, score: 42.96, lat: 27.9, group: "comm", dx: 11, dy: 4, anchor: "start" },
+      { name: "9B Base (Off)", tok: 54.0, score: 47.63, lat: 3.0, group: "base", dx: 0, dy: 17, anchor: "middle" },
+      { name: "9B Base (On)", tok: 580.5, score: 35.16, lat: 11.2, group: "base", dx: 0, dy: 17, anchor: "middle" },
+      { name: "9B + Tree GRPO", tok: 72.7, score: 67.59, lat: 3.8, group: "ours", dx: 0, dy: -14, anchor: "middle" }
     ];
 
     const LANG_DATA = [
@@ -1769,7 +1771,7 @@
           {
             name: "Qwen3.5-9B (Thinking On, Base)", score: "0.0", status: "fail",
             segs: [
-              { s: 0, e: 10.6, cls: "seg-idle", lbl: "Idle 10.6s" },
+              { s: 0, e: 10.6, cls: "seg-idle", lbl: "Idle 10.6 s" },
               { s: 10.6, e: 112.9, cls: "seg-stall", lbl: "STPRBH_LAYER + T2 truncated (1,536 tok)" },
               { s: 112.9, e: 120, cls: "seg-exact", lbl: "Too late" }
             ],
